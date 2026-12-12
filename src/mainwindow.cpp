@@ -1178,6 +1178,7 @@ void MainWindow::saveSongEdits(
         for (int &index : currentPlaybackSongs) index = remapIndex(index);
         for (int &index : unplayedIndices) index = remapIndex(index);
         for (int &index : currentViewSongs) index = remapIndex(index);
+        rebuildPlaybackMap();
 
         if (currentLibraryIndex >= 0)
             currentLibraryIndex = remapIndex(currentLibraryIndex);
@@ -1271,7 +1272,7 @@ void MainWindow::saveSongEdits(
     else {
         visibleSongs = currentViewSongs;
 
-        if (currentlyPlayingPlaylist.isEmpty() && currentlyPlayingAlbum.isEmpty()){
+        if (currentlyPlayingPlaylist.isEmpty() && currentlyPlayingAlbum.isEmpty() && currentlyPlayingArtist.isEmpty()){
             currentPlaybackSongs = currentViewSongs;
             rebuildPlaybackMap();
 
